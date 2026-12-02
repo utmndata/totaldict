@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Мой прогресс · Тотальный репетитор{% endblock %}
+{% block content %}
+<main class="profile-page">
+  <div class="eyebrow"><span class="eyebrow-dot"></span> ЛИЧНЫЙ КАБИНЕТ</div>
+  <h1>Твой прогресс, {{ user['display_name'] }}</h1>
+  <p class="lead-small">Здесь хранится история твоих занятий и успехов.</p>
+  <section class="profile-stats stats-grid">
+    <div class="stat-card"><span class="stat-icon stat-purple">✦</span><div><strong>{{ user['xp'] }}</strong><small>баллов опыта</small></div></div>
+    <div class="stat-card"><span class="stat-icon stat-orange">🔥</span><div><strong>{{ user['streak_days'] }}</strong><small>дней серия</small></div></div>
+    <div class="stat-card"><span class="stat-icon stat-green">◎</span><div><strong>{{ [user['current_level'] - 1, 5]|min }}/5</strong><small>этапов диагностики</small></div></div>
+  </section>
+  <section class="history-full"><div class="section-heading"><div><div class="card-kicker">ТВОИ РЕЗУЛЬТАТЫ</div><h2>История занятий</h2></div><a href="/dashboard" class="back-link">← К обучению</a></div>
+  {% if attempts %}<div class="table-wrap"><table class="history-table"><thead><tr><th>Тип занятия</th><th>Тема</th><th>Результат</th><th>Дата</th></tr></thead><tbody>
+  {% for attempt in attempts %}<tr><td>{{ 'Входной тест' if attempt['kind'] == 'test' else 'Практика' }}</td><td>Этап {{ attempt['level'] }} · {{ level_title(attempt['level']) }}</td><td><span class="result-mini {% if attempt['score'] == attempt['total'] %}positive{% endif %}">{{ attempt['score'] }}/{{ attempt['total'] }}</span></td><td>{{ attempt['created_at'][:16].replace('T', ' ') }}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-history"><img class="profile-empty-mascot mascot-image" src="/static/mascot/sobol-greeting.gif" alt="Соболь приглашает начать обучение"><span>✧</span><h3>Пока нет результатов</h3><p>Выполни первое задание — и оно появится здесь.</p><a href="/dashboard" class="button button-primary button-small">Начать обучение</a></div>{% endif %}
+  </section>
+</main>
+{% endblock %}

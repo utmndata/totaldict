@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Обучение · Тотальный репетитор{% endblock %}
+{% block content %}
+<main class="dashboard-page">
+  <section class="welcome-row">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЯ УЧЕБНАЯ ТРОПА</div>
+      <h1>Привет, {{ user['display_name'] }}! <span class="wave">✋</span></h1>
+      <p class="lead-small">Сегодня — отличный день, чтобы стать увереннее в русском языке.</p>
+    </div>
+    <div class="streak-card"><div class="streak-icon">🔥</div><div><strong>{{ user['streak_days'] }} дней</strong><small>твоя серия занятий</small></div></div>
+  </section>
+
+  <section class="hero-panel">
+    <div class="hero-text">
+      <span class="pill pill-light">ТВОЯ МИССИЯ</span>
+      <h2>Н и НН —<br>больше не загадка</h2>
+      <p>Пройди диагностику, повтори нужное правило и закрепи его на практике.</p>
+      {% if current_level <= 5 %}
+        <a class="button button-white" href="/tests/{{ current_level }}">Продолжить обучение <span>→</span></a>
+      {% else %}
+        <a class="button button-white" href="/profile">Посмотреть результаты <span>→</span></a>
+      {% endif %}
+    </div>
+    <div class="hero-mascot"><div class="mascot-halo"></div><img class="mascot-large mascot-image" src="/static/mascot/sobol-greeting.gif" alt="Соболь машет лапкой"><div class="speech-bubble">Привет! Продолжим учиться?</div></div>
+    <div class="hero-deco deco-one">✦</div><div class="hero-deco deco-two">✧</div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card"><span class="stat-icon stat-purple">✦</span><div><strong>{{ user['xp'] }}</strong><small>баллов опыта</small></div></div>
+    <div class="stat-card"><span class="stat-icon stat-orange">🔥</span><div><strong>{{ user['streak_days'] }}</strong><small>дней подряд</small></div></div>
+    <div class="stat-card"><span class="stat-icon stat-green">✓</span><div><strong>{{ completed }}/5</strong><small>этапов диагностики</small></div></div>
+  </section>
+
+  <section class="learning-section">
+    <div class="section-heading"><div><div class="card-kicker">ТВОЙ МАРШРУТ</div><h2>Пять шагов к уверенности</h2></div><span class="progress-caption">{{ completed }} из 5 этапов</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width: {{ progress }}%"></div></div>
+    <div class="path-list">
+      {% for number, test in tests.items() %}
+      <article class="path-item {% if number < current_level %}is-done{% elif number == current_level %}is-current{% else %}is-locked{% endif %}">
+        <div class="path-node">{% if number < current_level %}✓{% else %}{{ number }}{% endif %}</div>
+        <div class="path-info"><span class="path-label">ЭТАП {{ number }}</span><h3>{{ test.title }}</h3><p>{{ test.subtitle }}</p></div>
+        <div class="path-action">
+          {% if number < current_level %}<span class="done-label">Пройдено</span>
+          {% elif number == current_level %}<a href="/tests/{{ number }}" class="button button-primary button-small">Начать</a>
+          {% else %}<span class="lock-label">Скоро 🔒</span>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="tip-card"><div class="tip-mark">✧</div><div><span class="card-kicker">СОВЕТ СОБОЛЯ</span><p>Лучше заниматься по 5–10 минут каждый день, чем пытаться выучить всё за один раз.</p></div></div>
+    <div class="history-card"><div class="section-heading compact"><h3>Последние занятия</h3><a href="/profile">Вся история →</a></div>
+      {% if attempts %}
+        <div class="mini-history">{% for attempt in attempts[:4] %}<div class="mini-history-row"><span class="history-dot {% if attempt['score'] == attempt['total'] %}green{% else %}orange{% endif %}"></span><span>{{ 'Диагностика' if attempt['kind'] == 'test' else 'Практика' }} · этап {{ attempt['level'] }}</span><strong>{{ attempt['score'] }}/{{ attempt['total'] }}</strong></div>{% endfor %}</div>
+      {% else %}<p class="muted empty-state">Здесь появятся твои результаты после первого задания.</p>{% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Результат · Тотальный репетитор{% endblock %}
+{% block content %}
+<main class="result-page">
+  <div class="result-head">
+    <img class="result-mascot mascot-image" src="{% if score == total %}/static/mascot/sobol-celebrate.gif{% else %}/static/mascot/sobol-encourage.gif{% endif %}" alt="{% if score == total %}Соболь радуется успеху{% else %}Соболь поддерживает ученика{% endif %}">
+    <div class="card-kicker">{{ 'ДИАГНОСТИКА' if kind == 'test' else 'ПРАКТИКА' }} · ЭТАП {{ level }}</div>
+    <h1>{% if score == total %}Отличная работа!{% elif score / total >= 0.7 %}Уже очень близко!{% else %}Каждая попытка учит{% endif %}</h1>
+    <p class="lead-small">{{ advice }}</p>
+    <div class="score-pill"><strong>{{ score }}/{{ total }}</strong><span>правильных ответов</span></div>
+  </div>
+  <section class="answer-review">
+    <div class="section-heading"><div><div class="card-kicker">РАЗБОР ОТВЕТОВ</div><h2>Посмотрим, что получилось</h2></div></div>
+    <div class="review-list">
+      {% for item in results %}
+      <article class="review-item {% if item.is_correct %}review-correct{% else %}review-wrong{% endif %}">
+        <div class="review-status">{% if item.is_correct %}✓{% else %}×{% endif %}</div>
+        <div class="review-body"><strong>{{ item.prompt }}</strong><p>{% if item.is_correct %}Твой ответ: {{ 'Н' if item.answer == 'N' else 'НН' }}{% else %}Твой ответ: {{ 'Н' if item.answer == 'N' else 'НН' if item.answer == 'NN' else 'нет ответа' }} · Правильно: {{ 'Н' if item.correct == 'N' else 'НН' }}{% endif %}</p><small>{{ item.explanation }}</small></div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="result-actions"><a href="{{ next_url }}" class="button button-primary">{{ next_label }} <span>→</span></a><a href="/dashboard" class="back-link">На главную</a></div>
+  </section>
+</main>
+{% endblock %}

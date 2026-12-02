@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{% if mode == 'register' %}Регистрация{% else %}Вход{% endif %} · Тотальный репетитор{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="auth-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Русский язык — в твоём темпе</div>
+    <h1>Прокачай русский.<br><span>По одному шагу.</span></h1>
+    <p class="lead">Короткие задания, понятные объяснения и личный прогресс. Соболь будет рядом, пока ты тренируешься.</p>
+    <div class="mascot-card">
+      <img class="mascot-face mascot-image" src="/static/mascot/sobol-greeting.gif" alt="Соболь приветственно машет лапкой">
+      <div><strong>Привет! Я Соболь.</strong><p>Будем разбираться в сложных правилах без скучных лекций.</p></div>
+      <span class="spark">✦</span>
+    </div>
+    <div class="auth-benefits">
+      <span>✓ Учись в удобное время</span><span>✓ Отслеживай свой результат</span><span>✓ Возвращайся к сложным темам</span>
+    </div>
+  </section>
+  <section class="auth-card">
+    {% if mode == 'register' %}
+      <div class="card-kicker">ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+      <h2>Создать аккаунт</h2>
+      <p class="muted">Сохраним твои баллы и историю занятий.</p>
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+      <form method="post" action="/register" class="form-stack">
+        <label>Как тебя называть<input name="display_name" placeholder="Например, Саша" maxlength="40"></label>
+        <label>Логин<input name="username" placeholder="sasha2026" minlength="3" maxlength="32" autocomplete="username" required></label>
+        <label>Пароль<input type="password" name="password" placeholder="Не менее 8 символов" minlength="8" autocomplete="new-password" required></label>
+        <label>Твоя цель
+          <select name="learner_type">
+            <option value="school">Я школьник / школьница</option>
+            <option value="foreign">Я изучаю русский как иностранный</option>
+            <option value="dictation" selected>Готовлюсь к Тотальному диктанту</option>
+          </select>
+        </label>
+        <button class="button button-primary button-full" type="submit">Создать аккаунт <span>→</span></button>
+      </form>
+      <p class="form-bottom">Уже есть аккаунт? <a href="/login">Войти</a></p>
+    {% else %}
+      <div class="card-kicker">РАДЫ ТЕБЯ ВИДЕТЬ СНОВА</div>
+      <h2>С возвращением!</h2>
+      <p class="muted">Продолжим с того места, где остановились.</p>
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+      <form method="post" action="/login" class="form-stack">
+        <label>Логин<input name="username" placeholder="Твой логин" autocomplete="username" required></label>
+        <label>Пароль<input type="password" name="password" placeholder="Твой пароль" autocomplete="current-password" required></label>
+        <button class="button button-primary button-full" type="submit">Войти <span>→</span></button>
+      </form>
+      <p class="form-bottom">Впервые здесь? <a href="/register">Создать аккаунт</a></p>
+    {% endif %}
+    <div class="auth-note">🔒 Твои результаты сохраняются в личном кабинете.</div>
+  </section>
+</main>
+{% endblock %}

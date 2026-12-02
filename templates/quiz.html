@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ test.title }} · Тотальный репетитор{% endblock %}
+{% block content %}
+<main class="quiz-page">
+  <div class="breadcrumbs"><a href="/dashboard">Обучение</a><span>/</span><span>{{ 'Диагностика' if kind == 'test' else 'Практика' }}</span><span>/</span><strong>Этап {{ level }}</strong></div>
+  <div class="quiz-layout">
+    <section class="quiz-main">
+      <div class="quiz-topline"><span class="pill">{{ 'ВХОДНОЙ ТЕСТ' if kind == 'test' else 'ЗАКРЕПЛЯЕМ ПРАВИЛО' }}</span><span class="question-count">{{ test['items']|length }} заданий · ~{{ 2 if kind == 'practice' else 4 }} мин</span></div>
+      <h1>{{ test.title }}</h1>
+      <p class="lead-small">{{ test.subtitle if kind == 'test' else test.intro }}</p>
+      <div class="instruction-box"><span class="instruction-icon">✎</span><div><strong>Выбери, сколько букв Н нужно вставить.</strong><small>Один ответ в каждой строке: Н или НН.</small></div></div>
+      <form method="post" action="{% if kind == 'test' %}/tests/{{ level }}{% else %}/practice/{{ level }}{% endif %}" class="question-form">
+        {% for item in test['items'] %}
+        <div class="question-card">
+          <div class="question-number">{{ '%02d'|format(loop.index) }}</div>
+          <div class="question-content"><p>{{ item[0] }}</p><div class="choice-row">
+            <label class="choice"><input type="radio" name="answer_{{ loop.index0 }}" value="N" required><span>Н</span></label>
+            <label class="choice"><input type="radio" name="answer_{{ loop.index0 }}" value="NN"><span>НН</span></label>
+          </div></div>
+        </div>
+        {% endfor %}
+        <div class="quiz-submit-row"><a class="back-link" href="/dashboard">← Сохранить и выйти</a><button type="submit" class="button button-primary">Проверить ответы <span>→</span></button></div>
+      </form>
+    </section>
+    <aside class="quiz-aside">
+      <img class="aside-mascot mascot-image" src="/static/mascot/sobol-thinking.gif" alt="Соболь задумался, над головой вопросительный знак"><span class="card-kicker">СОБОЛЬ ПОДСКАЗЫВАЕТ</span>
+      <h3>Хм, давай подумаем!</h3><p>Вспомни правило и внимательно прочитай всё словосочетание. Иногда именно контекст помогает выбрать букву.</p>
+      <div class="aside-rule"><strong>Маленький шаг — тоже прогресс.</strong><span>✦ +10 XP за каждый верный ответ</span></div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

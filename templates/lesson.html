@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Урок {{ level }} · Тотальный репетитор{% endblock %}
+{% block content %}
+<main class="lesson-page">
+  <div class="breadcrumbs"><a href="/dashboard">Обучение</a><span>/</span><span>Этап {{ level }}</span><span>/</span><strong>Правило</strong></div>
+  <section class="lesson-hero"><span class="pill pill-light">УРОК {{ level }} ИЗ 5</span><h1>{{ lesson.title }}</h1><p>{{ lesson.subtitle }}</p><div class="lesson-hero-mark">✦</div></section>
+  <div class="lesson-columns">
+    <section class="lesson-main">
+      <div class="section-heading"><div><div class="card-kicker">РАЗБЕРЁМ ПО ПОЛОЧКАМ</div><h2>Главное правило</h2></div></div>
+      <div class="rule-stack">
+        {% for heading, body in notes %}
+        <article class="rule-card"><div class="rule-number">{{ '%02d'|format(loop.index) }}</div><div><h3>{{ heading }}</h3><p>{{ body }}</p></div></article>
+        {% endfor %}
+      </div>
+      <div class="source-link-card"><div class="source-icon">↗</div><div><strong>Хочешь подробнее?</strong><p>Открой справочное правило, которое указано в материалах курса.</p><a href="{{ lesson.rule_url }}" target="_blank" rel="noopener">{{ lesson.rule_label }} ↗</a></div></div>
+      <div class="lesson-actions"><a href="/practice/{{ level }}" class="button button-primary">Перейти к практике <span>→</span></a><a href="/dashboard" class="back-link">Вернуться к маршруту</a></div>
+    </section>
+    <aside class="lesson-aside"><img class="lesson-aside-mascot mascot-image" src="/static/mascot/sobol-thinking.gif" alt="Соболь задумался над правилом"><span class="card-kicker">СОВЕТ СОБОЛЯ</span><h3>Попробуй объяснить правило своими словами</h3><p>Когда можешь объяснить другому — значит, уже хорошо понял сам.</p><div class="xp-stamp">✦ +40 XP<br><small>за завершённую практику</small></div></aside>
+  </div>
+</main>
+{% endblock %}
